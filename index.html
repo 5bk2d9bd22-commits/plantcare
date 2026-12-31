@@ -11,39 +11,20 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   <title>PlantCare</title>
   <style>
-    :root{--green:#466b50;--deep:#294b36;--sage:#dce8d9;--pale:#f3f5ef;--cream:#fbfaf5;--text:#26352a;--muted:#758176;--line:#e6e9e1;--amber:#a76c2b;--red:#a64d43}
-    *{box-sizing:border-box} body{margin:0;background:var(--pale);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    .app{max-width:560px;min-height:100vh;margin:auto;background:var(--cream);padding:env(safe-area-inset-top) 18px calc(88px + env(safe-area-inset-bottom))}
-    header{padding:24px 2px 18px;display:flex;justify-content:space-between;align-items:center}
-    .brand{font-size:27px;font-weight:750;letter-spacing:-.8px;color:var(--deep)} .brand span{font-size:22px}
-    .sub{font-size:13px;color:var(--muted);margin-top:5px}
-    .count{background:var(--sage);color:var(--deep);padding:9px 12px;border-radius:20px;font-size:12px;font-weight:650}
-    .hero{background:#e8efe4;border-radius:22px;padding:19px;margin:6px 0 22px;position:relative;overflow:hidden}
-    .hero:after{content:"🌿";position:absolute;right:17px;bottom:-13px;font-size:68px;opacity:.22}
-    .hero h1{font-size:19px;margin:0 0 6px;color:var(--deep)} .hero p{margin:0;color:#627365;font-size:13px;line-height:1.45;max-width:75%}
-    .section-head{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 12px}
-    h2{font-size:17px;margin:0;color:var(--deep)} .small{font-size:12px;color:var(--muted)}
-    .plant-list{display:grid;gap:11px}
-    .card{background:white;border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;box-shadow:0 3px 12px #253b2510}
-    .plant-icon{width:48px;height:48px;border-radius:15px;background:#edf3e9;display:grid;place-items:center;font-size:25px}
-    .plant-name{font-weight:700;font-size:15px;margin-bottom:4px}.plant-meta{font-size:12px;color:var(--muted)}
-    .status{font-size:11px;font-weight:700;margin-top:6px}.due{color:var(--amber)}.overdue{color:var(--red)}.ok{color:var(--green)}
-    button{font:inherit;border:0;cursor:pointer}
-    .water{background:var(--green);color:white;border-radius:12px;padding:10px 11px;font-size:12px;font-weight:700}
-    .water:active,.primary:active{transform:scale(.97)}
-    .empty{padding:28px 18px;text-align:center;border:1px dashed #cbd6c8;border-radius:18px;color:var(--muted);font-size:13px;line-height:1.6}
-    .empty b{display:block;color:var(--deep);font-size:15px;margin-bottom:4px}
-    .add{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(520px,calc(100% - 36px));padding:15px;background:var(--deep);color:white;border-radius:16px;font-weight:700;box-shadow:0 8px 24px #1c392b35}
-    .panel{display:none;position:fixed;inset:0;background:#17271c70;z-index:5;align-items:flex-end;justify-content:center;padding-top:30px}
-    .panel.open{display:flex}.sheet{width:min(560px,100%);background:var(--cream);border-radius:24px 24px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}
-    .sheet h2{font-size:20px;margin-bottom:18px}.field{margin:13px 0}.field label{display:block;font-size:12px;font-weight:700;color:#5d6d60;margin-bottom:7px}
-    input,select{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--text);font:inherit;font-size:15px}
-    .row{display:flex;gap:10px}.row>*{flex:1}.actions{display:flex;gap:10px;margin-top:20px}.actions button{flex:1;padding:13px;border-radius:12px;font-weight:700}
-    .primary{background:var(--green);color:white}.secondary{background:#e9eee6;color:var(--deep)}
-    .tabs{display:flex;gap:8px;margin:8px 0 16px}.tab{background:#eef1eb;color:#667468;padding:9px 13px;border-radius:20px;font-size:12px;font-weight:650}.tab.active{background:var(--deep);color:white}
-    .history-item{padding:13px 2px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-size:13px}.history-item span:last-child{color:var(--muted)}
-    .hidden{display:none!important}
-    @media(min-width:600px){body{padding:20px 0}.app{border-radius:26px;min-height:calc(100vh - 40px);box-shadow:0 8px 40px #1d382010}}
+    :root{--forest:#183f32;--green:#356b52;--sage:#dce9df;--mist:#eef3ed;--cream:#fbfaf7;--ink:#1d3028;--muted:#78847c;--line:#e7ebe5;--amber:#a76b2c;--red:#a64d43;--shadow:0 12px 34px rgba(27,55,42,.075)}
+    *{box-sizing:border-box} body{margin:0;background:#edf1eb;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+    button{font:inherit;border:0;cursor:pointer} .app{max-width:560px;min-height:100vh;margin:auto;background:var(--cream);padding:env(safe-area-inset-top) 20px calc(100px + env(safe-area-inset-bottom))}
+    header{padding:27px 2px 21px;display:flex;justify-content:space-between;align-items:center}.brand{font-size:29px;font-weight:800;letter-spacing:-1.3px;color:var(--forest)}.brand span{font-size:21px}.sub{font-size:13px;color:var(--muted);margin-top:5px;letter-spacing:.1px}.count{background:var(--mist);color:var(--forest);padding:10px 14px;border-radius:30px;font-size:12px;font-weight:750;border:1px solid #e3ebe2}
+    .hero{background:linear-gradient(125deg,#e5eee4 0%,#f0f3e9 100%);border:1px solid #e4ebdf;border-radius:25px;padding:22px 21px;margin:5px 0 25px;position:relative;overflow:hidden;min-height:132px}.hero:after{content:"✳";position:absolute;right:24px;bottom:-27px;font-size:105px;color:#8da98d;opacity:.16;transform:rotate(-18deg)}.hero h1{font-size:21px;letter-spacing:-.55px;margin:0 0 8px;color:var(--forest);position:relative;z-index:1}.hero p{margin:0;color:#627267;font-size:13px;line-height:1.55;max-width:78%;position:relative;z-index:1}
+    .tabs{display:flex;gap:8px;margin:0 0 23px}.tab{background:#f0f2ed;color:#68756c;padding:10px 15px;border-radius:24px;font-size:12px;font-weight:750;transition:.2s}.tab.active{background:var(--forest);color:white;box-shadow:0 5px 14px #183f3225}
+    .section-head{display:flex;justify-content:space-between;align-items:center;margin:0 2px 14px}h2{font-size:18px;letter-spacing:-.4px;margin:0;color:var(--forest)}.small{font-size:11px;color:var(--muted)}.plant-list{display:grid;gap:13px}
+    .card{background:white;border:1px solid var(--line);border-radius:22px;padding:14px;display:grid;grid-template-columns:82px minmax(0,1fr);gap:13px;align-items:center;box-shadow:var(--shadow);position:relative;overflow:hidden}.plant-art{width:82px;height:94px;border-radius:17px;background:linear-gradient(150deg,#edf4eb,#e5eee3);display:grid;place-items:center;overflow:hidden}.plant-art svg{width:76px;height:88px}.plant-info{min-width:0}.plant-name{font-weight:780;font-size:16px;letter-spacing:-.25px;margin-bottom:5px;color:#24372e}.plant-meta{font-size:11px;color:var(--muted);line-height:1.45}.status{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:750;margin-top:8px;padding:6px 9px;border-radius:20px;background:#edf4ed}.status:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.due{color:var(--amber);background:#fbf1e4}.overdue{color:var(--red);background:#faecea}.ok{color:var(--green);background:#edf4ed}
+    .card-actions{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #f0f2ed;padding-top:11px;margin-top:1px}.water{background:var(--forest);color:white;border-radius:12px;padding:10px 16px;font-size:12px;font-weight:750;box-shadow:0 4px 10px #183f321c}.edit{background:transparent;color:var(--muted);font-size:12px;font-weight:650;padding:8px 4px}.water:active,.primary:active,.add:active{transform:scale(.98)}
+    .empty{padding:30px 18px;text-align:center;border:1px dashed #cbd6c8;border-radius:20px;color:var(--muted);font-size:13px;line-height:1.6}.empty b{display:block;color:var(--forest);font-size:15px;margin-bottom:4px}
+    .add{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(520px,calc(100% - 40px));padding:17px;background:var(--forest);color:white;border-radius:17px;font-weight:780;font-size:15px;box-shadow:0 10px 28px #183f3240}
+    .panel{display:none;position:fixed;inset:0;background:#10251c88;z-index:5;align-items:flex-end;justify-content:center;padding-top:30px;backdrop-filter:blur(4px)}.panel.open{display:flex}.sheet{width:min(560px,100%);background:var(--cream);border-radius:26px 26px 0 0;padding:24px 21px calc(25px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto;box-shadow:0 -10px 40px #0e241b20}.sheet h2{font-size:21px;margin-bottom:20px}.field{margin:14px 0}.field label{display:block;font-size:11px;font-weight:750;color:#5d6d60;margin-bottom:7px}input,select{width:100%;padding:14px;border:1px solid var(--line);border-radius:13px;background:white;color:var(--ink);font:inherit;font-size:15px;outline:none}input:focus,select:focus{border-color:#8ba994;box-shadow:0 0 0 3px #dce9df}.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}.actions{display:flex;gap:10px;margin-top:20px}.actions button{flex:1;padding:14px;border-radius:13px;font-weight:750;font-size:13px}.primary{background:var(--forest);color:white}.secondary{background:#edf1eb;color:var(--forest)}
+    .history-item{padding:15px 3px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-size:13px}.history-item span:last-child{color:var(--muted)}.hidden{display:none!important}
+    @media(min-width:600px){body{padding:20px 0}.app{border-radius:30px;min-height:calc(100vh - 40px);box-shadow:0 12px 50px #1d382014}}
   </style>
 </head>
 <body>
@@ -52,7 +33,7 @@
     <div><div class="brand">PlantCare <span>🌱</span></div><div class="sub">Dein grüner Überblick</div></div>
     <div class="count" id="plantCount">0 Pflanzen</div>
   </header>
-  <section class="hero"><h1>Ein bisschen Pflege, viel Grün.</h1><p>Behalte im Blick, wann deine Pflanzen zuletzt Wasser bekommen haben.</p></section>
+  <section class="hero"><h1>Dein Zuhause. Dein grünes Glück.</h1><p>Alle Pflanzen im Blick – mit liebevoller Pflege, genau im richtigen Moment.</p></section>
   <div class="tabs">
     <button class="tab active" data-tab="plants">Meine Pflanzen</button>
     <button class="tab" data-tab="history">Gießhistorie</button>
@@ -100,14 +81,21 @@ function dueInfo(p){
  if(days===0)return {text:'Heute gießen',cls:'due'};
  return {text:`In ${days} ${days===1?'Tag':'Tagen'} wieder gießen`,cls:'ok'};
 }
+function plantIllustration(icon){
+ const palettes={"🌵":["#6e9873","#416f50"],"🌸":["#d99ba7","#7b9b70"],"🌳":["#6f9c70","#3f7655"],"🪴":["#6e9a72","#b77b55"]};
+ const [leaf,dark]=palettes[icon]||["#78a477","#477a59"];
+ if(icon==="🌵") return `<svg viewBox="0 0 90 100" aria-hidden="true"><path d="M28 75h34l-5 17H33z" fill="#bd8a68"/><path d="M45 75V27c0-8 12-8 12 0v12h7V28c0-7 11-7 11 0v20c0 8-7 13-15 13H45" fill="${leaf}"/><path d="M45 56H31c-7 0-11-5-11-11V34c0-7 10-7 10 0v9h15" fill="${dark}"/><path d="M45 24v45" stroke="#d7e5d1" stroke-width="2" stroke-linecap="round"/></svg>`;
+ if(icon==="🌸") return `<svg viewBox="0 0 90 100" aria-hidden="true"><path d="M28 75h34l-5 17H33z" fill="#bd8a68"/><path d="M45 76V36M45 57c-17-18-25-5-13 3M45 64c16-18 25-6 13 3" fill="none" stroke="${dark}" stroke-width="4" stroke-linecap="round"/><g fill="#d99ba7"><ellipse cx="45" cy="23" rx="7" ry="13"/><ellipse cx="45" cy="23" rx="7" ry="13" transform="rotate(72 45 30)"/><ellipse cx="45" cy="23" rx="7" ry="13" transform="rotate(144 45 30)"/><ellipse cx="45" cy="23" rx="7" ry="13" transform="rotate(216 45 30)"/><ellipse cx="45" cy="23" rx="7" ry="13" transform="rotate(288 45 30)"/></g><circle cx="45" cy="30" r="5" fill="#e9c66c"/></svg>`;
+ return `<svg viewBox="0 0 90 100" aria-hidden="true"><path d="M28 75h34l-5 17H33z" fill="#bd8a68"/><path d="M45 76V25" stroke="${dark}" stroke-width="3" stroke-linecap="round"/><g fill="${leaf}"><path d="M44 43C21 42 17 25 22 17c17 0 26 10 22 26z"/><path d="M47 54c23-2 29-18 24-27-17 1-27 11-24 27z"/><path d="M44 64C24 63 17 51 20 43c16-1 26 8 24 21z"/><path d="M47 35c1-16 13-23 23-19 1 13-8 22-23 19z"/></g><g stroke="#dcebd8" stroke-width="1.5" fill="none"><path d="M44 43L25 22M47 54l20-22M44 64L24 47M47 35l18-15"/></g></svg>`;
+}
 function render(){
  $('plantCount').textContent=`${data.plants.length} ${data.plants.length===1?'Pflanze':'Pflanzen'}`;
  const due=data.plants.filter(p=>dueInfo(p).cls!=='ok').length;
  $('dueCount').textContent=due?`${due} brauchen Aufmerksamkeit`:'Alles im grünen Bereich';
  $('plantList').innerHTML=data.plants.length?data.plants.slice().sort((a,b)=>diffDays(today(),a.lastWatered)-diffDays(today(),b.lastWatered)).map(p=>{
   const s=dueInfo(p);
-  return `<article class="card"><div class="plant-icon">${p.icon}</div><div><div class="plant-name">${esc(p.name)}</div><div class="plant-meta">Zuletzt gegossen: ${fmt(p.lastWatered)} · alle ${p.interval} Tage</div><div class="status ${s.cls}">${s.text}</div></div><button class="water" data-water="${p.id}">Gegossen</button><button aria-label="Bearbeiten" data-edit="${p.id}" style="grid-column:2/4;justify-self:start;background:none;color:#718174;font-size:11px;padding:2px 0">Bearbeiten</button></article>`;
- }).join(''):`<div class="empty"><b>Noch ist es hier ganz ruhig.</b>Füge deine erste Pflanze hinzu und behalte ihre Pflege im Blick. 🌱</div>`;
+  return `<article class="card"><div class="plant-art">${plantIllustration(p.icon)}</div><div class="plant-info"><div class="plant-name">${esc(p.name)}</div><div class="plant-meta">Zuletzt gegossen ${fmt(p.lastWatered)}<br>Alle ${p.interval} Tage</div><div class="status ${s.cls}">${s.text}</div></div><div class="card-actions"><button class="edit" aria-label="Bearbeiten" data-edit="${p.id}">Pflanze bearbeiten</button><button class="water" data-water="${p.id}">✓ Gegossen</button></div></article>`;
+ }).join('') : `<div class="empty"><b>Noch ist es hier ganz ruhig.</b>Füge deine erste Pflanze hinzu und behalte ihre Pflege im Blick. 🌱</div>`;
  $('historyList').innerHTML=data.history.length?data.history.slice().reverse().map(h=>`<div class="history-item"><strong>${esc(h.name)}</strong><span>${fmt(h.date)}</span></div>`).join(''):`<div class="empty">Hier erscheinen deine dokumentierten Gießvorgänge.</div>`;
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
